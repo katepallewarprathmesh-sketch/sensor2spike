@@ -12,6 +12,11 @@ worth running on a spiking neural network. It is built for the awkward middle of
 an SNN project: you have sensor data, you have a neuromorphic target, and you
 need evidence for choosing an encoding instead of a hunch.
 
+**In one line:** it answers *"which spike encoder should I use for this sensor,
+and what does that choice cost me in accuracy and in energy?"* — with measurements
+rather than opinions. On the bundled dataset the answer is stark: encoding choice
+alone moves accuracy by 33.1 points and spike count by 19.3x.
+
 - Five encoders behind one interface: rate, latency, threshold, delta
   (sigma-delta) modulation and population coding.
 - Multi-objective search (accuracy, spike count, information loss, compute cost)
@@ -22,6 +27,20 @@ need evidence for choosing an encoding instead of a hunch.
 - Every experiment is recorded in SQLite with enough metadata to reproduce it.
 - Reports as JSON/CSV/Markdown/HTML with accuracy-vs-spike-count and Pareto plots.
 - Python SDK, CLI and an optional Streamlit UI.
+
+## Watch the overview
+
+[![Sensor2Spike overview video](docs/video-poster.png)](https://github.com/katepallewarprathmesh-sketch/sensor2spike/releases/download/v0.1.0/Sensor2Spike.mp4)
+
+*3 minutes, 11 scenes, narrated. Every number on screen is measured from this
+repository — nothing is illustrative.*
+
+| | |
+|---|---|
+| **[▶ Watch on GitHub](https://github.com/katepallewarprathmesh-sketch/sensor2spike/releases/tag/v0.1.0)** | stream in the browser |
+| **[⬇ Download MP4](https://github.com/katepallewarprathmesh-sketch/sensor2spike/releases/download/v0.1.0/Sensor2Spike.mp4)** | 1080p, 23 MB, offline |
+
+---
 
 ```text
 pip install -e ".[viz]"          # core + plotting
