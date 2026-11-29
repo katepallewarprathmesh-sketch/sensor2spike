@@ -9,7 +9,7 @@ from PIL import Image, ImageDraw
 from kit import (make_background, dot_grid, spike_raster, font, text_width, tracked_text,
                  CYAN, WHITE, MUTED, AMBER)
 
-OUT = str(__import__("pathlib").Path(__file__).resolve().parents[1] / "docs" / "video-poster.png")
+OUT = str(__import__("pathlib").Path(__file__).resolve().parents[1] / "docs" / "video-poster.webp")
 
 img = make_background()
 dot_grid(img, spacing=76, alpha=10)
@@ -55,5 +55,7 @@ f_sub = font(26)
 ws = text_width(d, sub, f_sub)
 d.text((cx - ws / 2, cy + r + 92), sub, font=f_sub, fill=(*MUTED, 220))
 
-img.convert("RGB").save(OUT, optimize=True)
+# WebP, not PNG: the background carries film grain, which costs ~2 MB as PNG
+# and 68 KB as WebP at visually identical quality.
+img.convert("RGB").save(OUT, "WEBP", quality=88, method=6)
 print(f"poster: {OUT} {img.size[0]}x{img.size[1]}")
