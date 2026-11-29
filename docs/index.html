@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sensor2Spike — overview</title>
+<meta name="description" content="Sensor2Spike: find the spike encoding that gives you the accuracy you need for the fewest spikes.">
+<style>
+  :root {
+    --bg: #070a14;
+    --mid: #0c1120;
+    --card: #111729;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --dim: #1e293b;
+    --cyan: #22d3ee;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: radial-gradient(ellipse 90% 60% at 50% 24%, #12293b 0%, var(--mid) 42%, var(--bg) 100%);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 20px 64px;
+  }
+  header { text-align: center; margin-bottom: 28px; max-width: 900px; }
+  .eyebrow {
+    color: var(--cyan);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .34em;
+    text-transform: uppercase;
+    margin: 0 0 10px;
+  }
+  h1 { font-size: clamp(28px, 5vw, 46px); margin: 0 0 12px; letter-spacing: -.02em; }
+  .tagline { color: var(--muted); font-size: clamp(14px, 2.2vw, 17px); margin: 0; line-height: 1.55; }
+  .player {
+    width: min(1120px, 100%);
+    border-radius: 16px;
+    overflow: hidden;
+    background: #000;
+    box-shadow: 0 24px 70px rgba(0,0,0,.6), 0 0 0 1px rgba(34,211,238,.18);
+    position: relative;
+  }
+  video { display: block; width: 100%; height: auto; background: #000; }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+    margin-top: 26px;
+  }
+  a.btn {
+    display: inline-block;
+    padding: 11px 20px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    border: 1px solid rgba(34,211,238,.45);
+    color: var(--cyan);
+    background: rgba(34,211,238,.07);
+    transition: background .16s, border-color .16s;
+  }
+  a.btn:hover { background: rgba(34,211,238,.16); border-color: rgba(34,211,238,.8); }
+  a.btn.primary { background: var(--cyan); color: #04222b; border-color: var(--cyan); }
+  a.btn.primary:hover { background: #67e8f9; }
+  .meta { color: var(--muted); font-size: 13px; text-align: center; margin-top: 22px; line-height: 1.7; }
+  code {
+    background: rgba(148,163,184,.14);
+    padding: 2px 6px;
+    border-radius: 5px;
+    font-size: 12.5px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <p class="eyebrow">Sensor2Spike</p>
+  <h1>From raw sensor data to a spike-based decision</h1>
+  <p class="tagline">Find the spike encoding that gives you the accuracy you need for the fewest spikes.</p>
+</header>
+
+<div class="player">
+  <video id="film" controls playsinline preload="metadata"
+         poster="video-poster.png"
+         src="Sensor2Spike.mp4">
+    Your browser cannot play this video.
+    <a href="Sensor2Spike.mp4">Download it instead</a>.
+  </video>
+</div>
+
+<div class="actions">
+  <a class="btn primary" href="https://github.com/katepallewarprathmesh-sketch/sensor2spike">View the repository</a>
+  <a class="btn" href="https://github.com/katepallewarprathmesh-sketch/sensor2spike/releases/download/v0.1.0/Sensor2Spike.mp4">Download 1080p</a>
+  <a class="btn" href="https://github.com/katepallewarprathmesh-sketch/sensor2spike#readme">Read the docs</a>
+</div>
+
+<p class="meta">
+  3 minutes · 11 scenes · narrated<br>
+  Every number on screen is measured from the repository, not estimated.
+</p>
+
+<script>
+  // Clicking the poster frame starts playback rather than doing nothing.
+  const film = document.getElementById('film');
+  film.addEventListener('click', () => {
+    if (film.paused) { film.play(); } else { film.pause(); }
+  });
+  // Focus the player so the space bar works as expected.
+  window.addEventListener('keydown', (e) => {
+    if (e.code === 'Space' && document.activeElement !== film) {
+      e.preventDefault();
+      film.paused ? film.play() : film.pause();
+    }
+  });
+</script>
+
+</body>
+</html>

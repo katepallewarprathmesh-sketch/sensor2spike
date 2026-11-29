@@ -30,9 +30,9 @@ alone moves accuracy by 33.1 points and spike count by 19.3x.
 
 ## Watch the overview
 
-<video src="https://katepallewarprathmesh-sketch.github.io/sensor2spike/Sensor2Spike.mp4" controls width="100%">
-<a href="https://katepallewarprathmesh-sketch.github.io/sensor2spike/Sensor2Spike.mp4">Watch the overview</a>
-</video>
+[![Sensor2Spike — 3-minute overview](https://katepallewarprathmesh-sketch.github.io/sensor2spike/video-poster.png)](https://katepallewarprathmesh-sketch.github.io/sensor2spike/)
+
+*Click the frame to watch — or [open the player full screen](https://katepallewarprathmesh-sketch.github.io/sensor2spike/).*
 
 <details>
 <summary><b>Rebuilding the video</b></summary>
