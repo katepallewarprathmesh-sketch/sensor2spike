@@ -1,6 +1,6 @@
 """Exception hierarchy for Sensor2Spike.
 
-Every error raised by the library derives from :class:`Sensor2SpikeError` so
+Every error raised by the library derives from:class:`Sensor2SpikeError` so
 callers can catch a single base class.  The sub-classes map onto the layer that
 produced the error, which keeps error reporting in the CLI honest about *where*
 something failed.
@@ -59,7 +59,7 @@ def format_error_chain(exc: BaseException, *, limit: int = 3) -> str:
     """Return a compact single-line description of an exception chain.
 
     Local filesystem paths are redacted by the CLI before this text is shown to
-    a user (see :mod:`sensor2spike.utils.security`).
+    a user (see:mod:`sensor2spike.utils.security`).
     """
     parts: list[str] = []
     current: BaseException | None = exc

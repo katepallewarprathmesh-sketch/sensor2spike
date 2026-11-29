@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Extend Sensor2Spike with your own encoder — and optimise it like any other.
+"""Extend Sensor2Spike with your own encoder, and optimise it like any other.
 
 The product claims "add new encoding strategies without changing the core".
 This example holds that claim to account: a Ben's-spike (moving-threshold)

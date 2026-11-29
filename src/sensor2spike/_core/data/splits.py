@@ -22,7 +22,7 @@ def split_windows(
     seed: int = 0,
     stratify: bool = True,
 ) -> tuple[WindowSet, WindowSet]:
-    """Split a :class:`WindowSet` into ``(train, test)`` with disjoint groups.
+    """Split a:class:`WindowSet` into ``(train, test)`` with disjoint groups.
 
     Parameters
     ----------

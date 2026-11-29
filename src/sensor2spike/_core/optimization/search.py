@@ -1,7 +1,7 @@
 """Search strategies: grid, random and Bayesian optimisation.
 
 Every strategy receives a ``space`` and an ``evaluate(params)`` callback and
-returns the list of :class:`~sensor2spike.contracts.TrialResult` it produced.
+returns the list of:class:`~sensor2spike.contracts.TrialResult` it produced.
 This keeps the search algorithms independent of the evaluation pipeline, which
 is what makes the optimisation engine pluggable.
 """

@@ -6,7 +6,7 @@ The loaders are intentionally conservative:
 * ``np.load`` is called with ``allow_pickle=False`` so a crafted file can never
   execute code;
 * file size is checked before anything is read;
-* malformed rows produce a :class:`~sensor2spike.exceptions.DataValidationError`
+* malformed rows produce a:class:`~sensor2spike.exceptions.DataValidationError`
   naming the offending row.
 """
 
@@ -234,7 +234,7 @@ def load_npz(
     max_bytes: int = MAX_DATASET_BYTES,
     **_: Any,
 ) -> SensorDataset:
-    """Load a dataset previously written by :func:`save_npz`."""
+    """Load a dataset previously written by:func:`save_npz`."""
     path = Path(path)
     _check_readable(path, max_bytes=max_bytes)
     # ``allow_pickle=False`` is enforced on every array access, not just on
@@ -356,15 +356,15 @@ def export_event_frames(
     """Write a spike train as binary event frames for a neuromorphic target.
 
     Neuromorphic processors consume input as an ``(time_steps, n_neurons)``
-    binary matrix — the same shape :class:`SpikeTrain` already holds.  This
+    binary matrix, the same shape:class:`SpikeTrain` already holds.  This
     writes that matrix in the plain, framework-agnostic form that a compiler or
     simulator can ingest: a ``.npz`` with ``frames``, ``dt`` and the channel
     names, plus a JSON sidecar describing the encoding that produced it.
 
     The file is deliberately unopinionated: it carries no vendor-specific
     format, because the transfer function of a given silicon target is supplied
-    by that target's own SDK.  What this fixes is the *representation* — spikes,
-    space and time — so a toolchain is not left guessing how the data was made.
+    by that target's own SDK.  What this fixes is the *representation*, spikes,
+    space and time, so a toolchain is not left guessing how the data was made.
     """
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -383,7 +383,7 @@ def export_event_frames(
 
 
 def load_spike_train(path: str | Path) -> SpikeTrain:
-    """Load a spike train written by :func:`save_spike_train`."""
+    """Load a spike train written by:func:`save_spike_train`."""
     path = Path(path)
     _check_readable(path)
     with np.load(path, allow_pickle=False) as payload:

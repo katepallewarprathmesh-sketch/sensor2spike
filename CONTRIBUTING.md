@@ -19,7 +19,7 @@ pytest                 # must stay green
 ruff check src tests   # must stay clean
 ```
 
-CI runs both on Python 3.10–3.13.
+CI runs both on Python 3.10 to 3.13.
 
 ## What makes a good change here
 

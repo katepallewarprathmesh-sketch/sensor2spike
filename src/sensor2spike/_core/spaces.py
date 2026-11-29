@@ -1,6 +1,6 @@
 """Parameter spaces used by the optimisation engine.
 
-A :class:`Parameter` describes one dimension of an encoder's search space.
+A:class:`Parameter` describes one dimension of an encoder's search space.
 :class:`SearchSpace` is an ordered collection of parameters that can be sampled
 randomly, enumerated as a grid, or validated against a concrete configuration.
 """
@@ -178,7 +178,7 @@ class Parameter:
 
 
 class SearchSpace:
-    """An ordered mapping of parameter name to :class:`Parameter`."""
+    """An ordered mapping of parameter name to:class:`Parameter`."""
 
     def __init__(self, parameters: Mapping[str, Parameter] | None = None) -> None:
         self._parameters: dict[str, Parameter] = {}

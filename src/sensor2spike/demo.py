@@ -4,9 +4,9 @@ A radar presence-detection recording is the motivating application; this
 generator produces a reproducible stand-in so the whole pipeline can be
 exercised without hardware:
 
-* **Class 0 — empty room**: low-frequency clutter (HVAC / fan vibration) plus
+* **Class 0, empty room**: low-frequency clutter (HVAC / fan vibration) plus
   sensor noise.
-* **Class 1 — presence**: the same clutter plus a gait-like micro-Doppler
+* **Class 1, presence**: the same clutter plus a gait-like micro-Doppler
   signature (fundamental 1.6–2.6 Hz with harmonics) that is amplitude modulated
   by a breathing rate of 0.25–0.45 Hz.
 

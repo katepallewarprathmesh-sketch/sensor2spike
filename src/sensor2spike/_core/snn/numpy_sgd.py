@@ -2,7 +2,7 @@
 
 The reference backend smooths spikes and solves a ridge regression in closed
 form: fast, but the network never adapts to the data.  This backend trains an
-actual recurrent spiking network instead — a leaky integrate-and-fire layer whose
+actual recurrent spiking network instead, a leaky integrate-and-fire layer whose
 spike nonlinearity is differentiated with a surrogate, so gradients flow back
 through time and the weights are updated by error backpropagation.
 
@@ -15,7 +15,7 @@ It exists for two reasons:
   differences in ``tests/test_snn_training.py``; if the derivation is wrong the
   test fails rather than the accuracy quietly degrading.
 
-The network is deliberately small — one recurrent hidden layer — because the
+The network is deliberately small (one recurrent hidden layer) because the
 point is to prove the training loop, not to win a benchmark on a toy dataset.
 """
 
@@ -102,7 +102,7 @@ class NumpySGDBackend(SNNBackend):
         """Return the raw spike matrix; the recurrence consumes the time axis.
 
         The base class pools this into a vector, which is not what a recurrent
-        network needs, so :meth:`features` is overridden below to keep the
+        network needs, so:meth:`features` is overridden below to keep the
         ``(steps, inputs)`` structure.  This method exists because the contract
         requires it and to keep the two paths consistent.
         """
@@ -169,7 +169,7 @@ class NumpySGDBackend(SNNBackend):
             # burst of spikes delivers roughly the same charge regardless of the
             # timestep: 250 steps at 1 ms and 50 steps at 5 ms then respond to
             # comparable input evidence.
-            drive = inputs[:, t, :] @ W_in / max(1.0 - decay, 1e-6) + b_h
+            drive = inputs[:, t,:] @ W_in / max(1.0 - decay, 1e-6) + b_h
             membrane = decay * membrane + (1.0 - decay) * drive
             spikes = (membrane > 0.0).astype(np.float64)
             # Hard reset: a fired neuron is returned to rest, which keeps the
@@ -245,7 +245,7 @@ class NumpySGDBackend(SNNBackend):
             )
             grad_drive = grad_pre * (1.0 - decay)
             grad_post_next = grad_pre * decay
-            grad_W_in += inputs[:, t, :].T @ grad_drive
+            grad_W_in += inputs[:, t,:].T @ grad_drive
             grad_b_h += grad_drive.sum(axis=0)
 
         return {"W_in": grad_W_in, "b_h": grad_b_h, "W_out": grad_W_out, "b_o": grad_b_o}

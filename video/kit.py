@@ -71,11 +71,11 @@ def mix(c1, c2, t: float):
 def make_background() -> Image.Image:
     """Dark vertical gradient with a soft centre bloom and film grain."""
     ys = np.linspace(0.0, 1.0, H, dtype=np.float32)[:, None]
-    xs = np.linspace(0.0, 1.0, W, dtype=np.float32)[None, :]
+    xs = np.linspace(0.0, 1.0, W, dtype=np.float32)[None,:]
 
     top = np.array(BG_MID, dtype=np.float32)
     bottom = np.array(BG_DEEP, dtype=np.float32)
-    base = top[None, None, :] * (1.0 - ys[..., None]) + bottom[None, None, :] * ys[..., None]
+    base = top[None, None,:] * (1.0 - ys[..., None]) + bottom[None, None,:] * ys[..., None]
     base = np.repeat(base, W, axis=1)
 
     # Radial bloom anchored just above centre.

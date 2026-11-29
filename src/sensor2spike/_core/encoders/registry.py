@@ -1,6 +1,6 @@
 """Encoder registry.
 
-Encoders register themselves through :func:`register_encoder`.  New encoding
+Encoders register themselves through:func:`register_encoder`.  New encoding
 strategies can therefore be added without touching the optimisation engine or
 the CLI (architecture principle: "add new encoding strategies without changing
 the core").

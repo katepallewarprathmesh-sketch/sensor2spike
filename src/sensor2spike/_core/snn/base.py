@@ -1,8 +1,8 @@
 """SNN evaluation backend interface.
 
-The optimisation engine only ever talks to :class:`SNNBackend`, never to a
+The optimisation engine only ever talks to:class:`SNNBackend`, never to a
 specific framework.  Backends convert spike trains into features, train a
-readout and return an :class:`~sensor2spike.contracts.EvaluationResult`.
+readout and return an:class:`~sensor2spike.contracts.EvaluationResult`.
 """
 
 from __future__ import annotations

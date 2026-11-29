@@ -125,7 +125,7 @@ def cmd_encode(args: argparse.Namespace) -> int:
         from ._core.reporting.plots import plot_spike_raster
 
         path = Path(out).with_suffix(".png")
-        plot_spike_raster(spikes, path, title=f"{args.method} encoding — {dataset.name}")
+        plot_spike_raster(spikes, path, title=f"{args.method} encoding, {dataset.name}")
         _print(f"Raster plot: {path.name}")
     _print(f"Saved: {out.name}")
     return 0

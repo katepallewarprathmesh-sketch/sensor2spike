@@ -353,7 +353,7 @@ class ExperimentRunner:
         test_spikes = encoder.transform_windows(test)
 
         # Every reported number comes from the SAME split (test) so that the
-        # headline trade-off — accuracy against spike budget — compares like
+        # headline trade-off (accuracy against spike budget) compares like
         # with like.  Measuring spikes on train while reporting accuracy on
         # test would make the two axes describe different data.
         losses: list[float] = []

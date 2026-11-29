@@ -98,7 +98,7 @@ def _pareto_figure(result):
         )
     axis.set_xlabel("spikes per window")
     axis.set_ylabel("accuracy")
-    axis.set_title(f"{result.experiment_id} — accuracy vs spikes")
+    axis.set_title(f"{result.experiment_id}, accuracy vs spikes")
     axis.grid(alpha=0.25)
     axis.legend(loc="lower right", fontsize=8)
     figure.tight_layout()
@@ -215,7 +215,7 @@ def page_encode(dataset: SensorDataset) -> None:
         loss = encoder.information_loss(spikes, dataset.data)
         metrics[3].metric("Info loss", "n/a" if loss is None else f"{loss:.3f}")
 
-        st.pyplot(_raster_figure(spikes, f"{name} encoding — {dataset.name}"))
+        st.pyplot(_raster_figure(spikes, f"{name} encoding, {dataset.name}"))
 
 
 def page_optimise(dataset: SensorDataset) -> None:
@@ -257,7 +257,7 @@ def page_optimise(dataset: SensorDataset) -> None:
             return
 
         best = result.best
-        st.success(f"Experiment `{result.experiment_id}` — {result.status}")
+        st.success(f"Experiment `{result.experiment_id}`, {result.status}")
         columns = st.columns(4)
         columns[0].metric("Accuracy", f"{best.accuracy:.4f}")
         columns[1].metric("Spikes", f"{best.spike_count:,}")

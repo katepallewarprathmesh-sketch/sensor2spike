@@ -184,7 +184,7 @@ class AutoTuner:
         notes: str | None = None,
         **overrides: Any,
     ) -> ExperimentResult:
-        """Run the optimisation and return a complete :class:`ExperimentResult`."""
+        """Run the optimisation and return a complete:class:`ExperimentResult`."""
         from ..experiment.runner import ExperimentRunner
 
         config = self.config

@@ -13,14 +13,14 @@ an SNN project: you have sensor data, you have a neuromorphic target, and you
 need evidence for choosing an encoding instead of a hunch.
 
 **In one line:** it answers *"which spike encoder should I use for this sensor,
-and what does that choice cost me in accuracy and in energy?"* — with measurements
+and what does that choice cost me in accuracy and in energy?"*, with measurements
 rather than opinions. On the bundled dataset the answer is stark: encoding choice
 alone moves accuracy by 33.1 points and spike count by 19.3x.
 
 - Five encoders behind one interface: rate, latency, threshold, delta
   (sigma-delta) modulation and population coding.
 - Multi-objective search (accuracy, spike count, information loss, compute cost)
-  with Pareto ranking — not a single opaque score.
+  with Pareto ranking, not a single opaque score.
 - Three SNN backends: a closed-form ridge readout for speed, a **surrogate-gradient
   network trained by backpropagation** in pure NumPy (so real training runs in CI),
   and an optional PyTorch version.
@@ -30,29 +30,9 @@ alone moves accuracy by 33.1 points and spike count by 19.3x.
 
 ## Watch the overview
 
-[![Sensor2Spike — 3-minute overview](https://katepallewarprathmesh-sketch.github.io/sensor2spike/video-poster.png)](https://katepallewarprathmesh-sketch.github.io/sensor2spike/)
+[![Sensor2Spike: 3-minute overview](https://katepallewarprathmesh-sketch.github.io/sensor2spike/video-poster.png)](https://katepallewarprathmesh-sketch.github.io/sensor2spike/)
 
-*Click the frame to watch — or [open the player full screen](https://katepallewarprathmesh-sketch.github.io/sensor2spike/).*
-
-<details>
-<summary><b>Rebuilding the video</b></summary>
-
-The film lives in its own folder and is regenerated from the repository data, so
-it can never drift out of sync with the measurements.
-
-```bash
-cd video
-python3 build.py                  # full render (~15 min)
-python3 build.py --only s6_energy # single scene
-python3 stills.py                 # fast PNG preview of every scene
-python3 poster.py                 # regenerate docs/video-poster.png
-```
-
-`video/README.md` maps every on-screen number back to the file that produces it.
-Rendered segments are gitignored — only the final MP4 (as a release asset) and
-the poster are kept.
-
-</details>
+*Click the frame to watch, or [open the player full screen](https://katepallewarprathmesh-sketch.github.io/sensor2spike/).*
 
 ---
 
@@ -149,8 +129,8 @@ home directory.
 
 ## Encoders
 
-All encoders implement the same contract — `fit`, `transform`, `get_config`,
-`get_state`/`from_state`, `param_space` — so the optimiser treats them
+All encoders implement the same contract: `fit`, `transform`, `get_config`,
+`get_state`/`from_state`, `param_space`, so the optimiser treats them
 uniformly and a new one can be added without touching the engine.
 
 | Encoder | Idea | Key parameters |
@@ -168,8 +148,8 @@ deterministic spike generation so you can compare them honestly.
 `delta` deserves a note. It keeps a running reconstruction and only fires when
 the error reaches `threshold`, then moves the reconstruction by exactly one step.
 Decoding is the cumulative sum of the spikes. On a band-limited signal this
-reaches R² ≈ 0.998 at ~500 spikes per 2 s of two-tone input — verified, not
-asserted, by `tests/test_encoders.py::test_delta_encoder_reconstructs_band_limited_signal`.
+reaches R² ≈ 0.998 at ~500 spikes per 2 s of two-tone input (verified, not
+asserted, by `tests/test_encoders.py::test_delta_encoder_reconstructs_band_limited_signal`).
 
 ---
 
@@ -190,10 +170,10 @@ curve instead of one weighted sum hiding it. `objective="weighted"` collapses to
 
 The recommended configuration is chosen by `selection`:
 
-- `balanced` (default) — among trials within `accuracy_tolerance` of the best
+- `balanced` (default): among trials within `accuracy_tolerance` of the best
   observed accuracy, take the one with the fewest spikes;
-- `knee` — knee point of the Pareto front;
-- `accuracy`, `spikes`, `score` — single-objective choices.
+- `knee`: knee point of the Pareto front;
+- `accuracy`, `spikes`, `score`: single-objective choices.
 
 ---
 
@@ -217,7 +197,7 @@ count describe the same windows. Spike and information-loss figures are the
 per-window averages over that split.
 
 On this dataset `threshold` found a sparse, accurate configuration, while `delta`
-preserved by far the most recoverable signal — information loss 0.488 against
+preserved by far the most recoverable signal: information loss 0.488 against
 0.909. Both results come from a fixed seed and 40 trials per encoder, so
 `examples/benchmark.py` regenerates this exact table on your machine.
 
@@ -233,7 +213,7 @@ only ever import from `sensor2spike`.
 
 ```
 sensor2spike/
-├── __init__.py        THE PUBLIC API — everything supported lives here
+├── __init__.py        THE PUBLIC API: everything supported lives here
 ├── cli.py             command line, built entirely on the public API
 ├── demo.py            synthetic radar dataset generator
 ├── ui/                optional Streamlit app
@@ -268,7 +248,7 @@ by you, and they are versioned as such:
 | `SpikeEncoder` | `_fit`, `_transform`, `_neuron_count`, `param_space` | `@register_encoder` |
 | `SNNBackend` | `_features`, `_fit`, `_predict_scores`, `n_parameters` | `@register_backend` |
 
-Both inherit the rest — validation, metrics, timing, serialisation, determinism —
+Both inherit the rest (validation, metrics, timing, serialisation, determinism)
 from the base class, so a new strategy is a small, self-contained file. The CLI,
 the optimiser and the reports pick it up with no further wiring.
 
@@ -322,15 +302,15 @@ Two backends sit behind the same `SNNBackend` contract:
 
 | Backend | What it does | Trains? | Runs in CI |
 |---|---|---|---|
-| `lif_ridge` | LIF membrane features + closed-form ridge solve | no — one linear solve | yes |
-| `numpy_sgd` | LIF recurrence trained by surrogate-gradient backprop | **yes — Adam, mini-batches** | **yes** |
+| `lif_ridge` | LIF membrane features + closed-form ridge solve | no: one linear solve | yes |
+| `numpy_sgd` | LIF recurrence trained by surrogate-gradient backprop | **yes: Adam, mini-batches** | **yes** |
 | `torch_lif` | Same idea in PyTorch | yes | no (torch not installed) |
 
 `lif_ridge` is fast and appears in the optimiser's inner loop. `numpy_sgd` is the
 honest one: a real recurrent network whose spike nonlinearity is differentiated
 with a surrogate, gradients propagated by hand through the unrolled recurrence,
 weights updated with Adam. It exists in NumPy specifically so continuous
-integration exercises genuine training on every commit — the PyTorch backend
+integration exercises genuine training on every commit, the PyTorch backend
 implements the same idea but cannot be verified without a torch install.
 
 ### What can and cannot be tested about a surrogate gradient
@@ -346,7 +326,7 @@ checks instead:
   (`test_hard_threshold_has_no_numeric_gradient` documents this);
 - gradient descent **reduces the loss**, and the network learns a separable task
   (0.50 → 0.95 on a toy dataset);
-- neurons actually fire — a silent recurrence trains nothing, and that failure
+- neurons actually fire, a silent recurrence trains nothing, and that failure
   mode did occur here before it was caught.
 
 ### Comparing encoders on time, not just accuracy
@@ -366,8 +346,8 @@ python examples/temporal_comparison.py --out results/
 | `population` | 5.00 | 56.0% | 1 410 | 0.669 | 0.320 |
 
 The finding, which is the reason this comparison exists: **rate coding is the
-weakest input for a spiking network here** — 0.688 against 1.000 for latency
-coding — because it discards the temporal structure the recurrence is built to
+weakest input for a spiking network here**: 0.688 against 1.000 for latency
+coding, because it discards the temporal structure the recurrence is built to
 exploit. Rate coding is not a bad encoder; it is a bad match for *this* backend.
 That is precisely the kind of mismatch a tool should surface rather than hide
 behind a single accuracy number.
@@ -378,13 +358,13 @@ behind a single accuracy number.
 
 Neuromorphic processors are built for **always-on sensing at sub-milliwatt
 power**, and a flagship application for the class is **millimetre-wave radar
-presence detection** — distinguishing a person from a moving curtain, including
+presence detection**, distinguishing a person from a moving curtain, including
 someone standing still, at well under a milliwatt. Published systems in this
 space report detection accuracy above 99%.
 
 That application is where the *encoding* decision lives, and it is the part this
 toolkit addresses. A radar front end produces a few channels of band-limited
-time-series at a modest sample rate — 4 range bins at 1 kHz in the bundled demo,
+time-series at a modest sample rate: 4 range bins at 1 kHz in the bundled demo,
 the same shape as the synthetic benchmark data. Somebody has to turn those
 channels into spikes before the network sees them. That choice determines both
 accuracy and the number of synaptic events the accelerator has to execute, which
@@ -398,7 +378,7 @@ What this project does for that decision:
   On an accelerator that executes events only when a neuron fires, that spike
   column *is* the energy column.
 - **Produces the representation the hardware consumes.** Every encoder emits an
-  `(time_steps, n_neurons)` binary matrix — 250 × 8 for the demo window above,
+  `(time_steps, n_neurons)` binary matrix: 250 × 8 for the demo window above,
   32% dense. `export_event_frames()` writes that as a plain `.npz` with `frames`,
   `dt` and channel names, alongside a JSON record of the exact encoder and
   parameters that generated it.
@@ -422,7 +402,7 @@ values a hardware timer can actually generate:
 | 5.0 | 50 | 124 | 496 |
 
 That is a **7.5× spread in event count from one parameter**, measured on the
-same window with the same encoder — and it is the difference between a design
+same window with the same encoder, and it is the difference between a design
 that fits a microamp budget and one that does not. The optimiser searches this
 axis alongside accuracy, so the output is not "the most accurate encoding" but
 "the cheapest encoding that still meets your accuracy floor".
@@ -448,7 +428,7 @@ names and a JSON record of the encoder and parameters that produced it. It is
 deliberately format-neutral: the mapping from these frames onto a particular
 accelerator's neuron array is supplied by that accelerator's own compiler, which
 is the component that knows its neuron budget, connectivity limits and event
-encoding. What this fixes is the *representation and the provenance* — so the
+encoding. What this fixes is the *representation and the provenance*, so the
 compiler is not left guessing how the data was made.
 
 ### What this does not do
@@ -456,7 +436,7 @@ compiler is not left guessing how the data was made.
 It does not target any specific processor's instruction set, does not run a
 vendor toolchain, and does not estimate energy per synaptic event. The
 `compute_cost` objective is a spike-and-step proxy for ranking encoders against
-each other — it is not a measurement of joules on any device. Getting a real
+each other, it is not a measurement of joules on any device. Getting a real
 power number means exporting the frames, compiling them for the intended part,
 and measuring on that part.
 
@@ -504,7 +484,7 @@ Built into the design rather than bolted on:
   file that looks like a dataset.
 - **Input validation at the boundary.** Unknown configuration keys, non-finite
   data, unknown encoder names and malformed `key=value` parameters produce typed
-  errors with actionable messages — no `KeyError` from three layers down.
+  errors with actionable messages, no `KeyError` from three layers down.
 
 ---
 

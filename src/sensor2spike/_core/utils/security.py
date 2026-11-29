@@ -33,7 +33,7 @@ def redact_paths(text: str, *, keep_basename: bool = True) -> str:
         raw = match.group(0)
         candidate = raw
         if candidate.startswith("file://"):
-            candidate = candidate[len("file://") :]
+            candidate = candidate[len("file://"):]
         name = Path(candidate.replace("\\", "/")).name
         return f"<{name}>" if keep_basename and name else "<path>"
 

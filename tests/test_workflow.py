@@ -2,7 +2,7 @@
 
 Covers the success criterion (section 2): install, load a dataset, choose an
 encoder, optimise, evaluate, compare, export a configuration and reproduce the
-experiment — plus the security and reliability requirements of sections 13/14.
+experiment, plus the security and reliability requirements of sections 13/14.
 """
 
 from __future__ import annotations
@@ -231,7 +231,7 @@ def test_partial_trial_failures_do_not_break_the_run(tiny_dataset, monkeypatch):
 
 
 def test_reports_only_contain_measured_values(experiment_result):
-    """Spec: never claim unmeasured performance — report only recorded metrics."""
+    """Spec: never claim unmeasured performance, report only recorded metrics."""
     from sensor2spike._core.reporting import render_markdown
 
     markdown = render_markdown(experiment_result)

@@ -80,7 +80,7 @@ class LatencyEncoder(SpikeEncoder):
         for start in range(0, n_steps, frame):
             stop = min(n_steps, start + frame)
             frame_value = values[start:stop].mean(axis=0)
-            squared = (frame_value[:, None] - self.centers_[None, :]) ** 2
+            squared = (frame_value[:, None] - self.centers_[None,:]) ** 2
             activation = np.exp(-squared / (2.0 * self.sigma**2))
             delays = np.rint((1.0 - activation) * self._t_max_steps).astype(np.int64)
             indices = np.clip(start + delays, start, stop - 1)

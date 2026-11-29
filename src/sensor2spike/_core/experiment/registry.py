@@ -352,7 +352,7 @@ class ExperimentRegistry:
             raise RegistryError(f"Experiment {experiment_id} has a corrupt payload.") from exc
 
     def load_experiment(self, experiment_id: str) -> ExperimentResult:
-        """Reconstruct an :class:`ExperimentResult` from the registry."""
+        """Reconstruct an:class:`ExperimentResult` from the registry."""
         payload = self.get_experiment(experiment_id)
         if payload is None:
             raise RegistryError(f"Experiment {experiment_id!r} was not found in the registry.")

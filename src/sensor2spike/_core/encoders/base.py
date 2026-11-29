@@ -39,7 +39,7 @@ __all__ = [
 
 
 def encode_windows(encoder: SpikeEncoder, windows: WindowSet | np.ndarray) -> list[SpikeTrain]:
-    """Encode every window of a :class:`WindowSet` (or 3-D array) into a train.
+    """Encode every window of a:class:`WindowSet` (or 3-D array) into a train.
 
     A stacked array of shape ``(n_windows, n_samples, n_channels)`` is encoded
     with the sampling rate supplied at the last ``fit`` call.
@@ -82,7 +82,7 @@ def _constructor_defaults(cls: type) -> dict[str, Any]:
 class SpikeEncoder(ABC):
     """Base class for all spike encoders.
 
-    Subclasses implement :meth:`_fit` (optional) and :meth:`_transform`.
+    Subclasses implement:meth:`_fit` (optional) and:meth:`_transform`.
     """
 
     name: ClassVar[str] = "base"
@@ -90,7 +90,7 @@ class SpikeEncoder(ABC):
     PARAM_NAMES: ClassVar[tuple[str, ...]] = ()
 
     #: Keyword arguments explicitly supplied to the constructor.  Used by
-    #: :meth:`to_space` so only committed choices narrow the search space.
+    #::meth:`to_space` so only committed choices narrow the search space.
     _explicit: ClassVar[frozenset[str]] = frozenset()
 
     def __init__(self, *, dt_ms: float = 1.0, seed: int | None = None) -> None:
@@ -187,7 +187,7 @@ class SpikeEncoder(ABC):
         return self.fit(data, fs=fs).transform(data)
 
     def transform(self, data: Any, fs: float | None = None) -> SpikeTrain:
-        """Encode ``data`` into a :class:`SpikeTrain`."""
+        """Encode ``data`` into a:class:`SpikeTrain`."""
         self._require_fitted()
         array = as_2d_float_array(data, name=f"{self.name}.data")
         if array.shape[1] != self.n_channels_:
@@ -223,7 +223,7 @@ class SpikeEncoder(ABC):
         )
 
     def transform_windows(self, windows: WindowSet) -> list[SpikeTrain]:
-        """Encode every window in a :class:`WindowSet` (one train per window)."""
+        """Encode every window in a:class:`WindowSet` (one train per window)."""
         return encode_windows(self, windows)
 
     # ------------------------------------------------------------------ decoding / metrics

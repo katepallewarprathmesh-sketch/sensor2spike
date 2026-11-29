@@ -82,12 +82,12 @@ class DeltaEncoder(SpikeEncoder):
         """Rebuild the signal: cumulative sum of net (up - down) steps.
 
         The learned baseline is added back, so the result is on the encoder's
-        normalised [0, 1] scale — the same scale ``information_loss`` compares
+        normalised [0, 1] scale, the same scale ``information_loss`` compares
         against.
         """
         up = spikes.spikes[:, 0::2].astype(np.float64)
         down = spikes.spikes[:, 1::2].astype(np.float64)
-        return self.baseline_[None, :] + np.cumsum((up - down) * self.threshold, axis=0)
+        return self.baseline_[None,:] + np.cumsum((up - down) * self.threshold, axis=0)
 
     def get_state(self) -> dict[str, object]:
         state = dict(super().get_state())

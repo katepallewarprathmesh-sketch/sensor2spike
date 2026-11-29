@@ -2,7 +2,7 @@
 
 Accuracy alone hides what an encoder does to time. Two encoders can both score
 0.95 while one fires early and reliably and the other smears the same signal
-across hundreds of redundant events — and on neuromorphic hardware those are
+across hundreds of redundant events, and on neuromorphic hardware those are
 very different propositions.
 
 This script measures, for every encoder on the same windows:
@@ -55,8 +55,8 @@ def measure(trains, dt_seconds: float) -> dict[str, float]:
             spread.append(float("nan"))
 
         half = steps // 2
-        total = matrix[:, :half].sum() + matrix[:, half:].sum()
-        early.append(float(matrix[:, :half].sum()) / total if total else 0.5)
+        total = matrix[:,:half].sum() + matrix[:, half:].sum()
+        early.append(float(matrix[:,:half].sum()) / total if total else 0.5)
 
     return {
         "latency_ms": float(np.nanmean(first_spike)),

@@ -73,7 +73,7 @@ def test_register_backend_rejects_duplicates_and_incomplete_classes():
             )
 
         def _predict_scores(self, features):
-            distances = ((features[:, None, :] - self.centroids_[None]) ** 2).sum(axis=2)
+            distances = ((features[:, None,:] - self.centroids_[None]) ** 2).sum(axis=2)
             return -distances
 
         @property

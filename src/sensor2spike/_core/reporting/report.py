@@ -464,9 +464,9 @@ def render_html(result: ExperimentResult, images: Mapping[str, str | Path] | Non
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Sensor2Spike — {result.experiment_id or 'experiment'}</title>
+<title>Sensor2Spike: {result.experiment_id or 'experiment'}</title>
 <style>
-  :root {{ color-scheme: light dark; }}
+ :root {{ color-scheme: light dark; }}
   body {{ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
          margin: 0; padding: 32px; background: #f6f7f9; color: #1f2430; }}
   h1 {{ font-size: 24px; margin: 0 0 4px; }}

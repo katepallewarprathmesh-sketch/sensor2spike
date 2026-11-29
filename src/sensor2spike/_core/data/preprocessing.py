@@ -29,7 +29,7 @@ class NormalizationStats:
 
     ``offset`` and ``scale`` are per-channel arrays, so applying the same
     object to any split produces a transform fitted on the training data
-    alone — which is what keeps a held-out split honest.
+    alone, which is what keeps a held-out split honest.
     """
 
     mode: str
@@ -94,10 +94,10 @@ class PreprocessConfig:
     -----
     Normalisation statistics must never be estimated on data that also appears
     in the test split: that leaks test information into the transform and makes
-    every downstream accuracy optimistic.  Use :meth:`fit` on the training
-    dataset and :meth:`apply` on each split (or let
-    :class:`ExperimentRunner` do it for you).  The module-level
-    :func:`preprocess` still exists for exploratory work on a single recording,
+    every downstream accuracy optimistic.  Use:meth:`fit` on the training
+    dataset and:meth:`apply` on each split (or let
+   :class:`ExperimentRunner` do it for you).  The module-level
+   :func:`preprocess` still exists for exploratory work on a single recording,
     but it fits on whatever it is given.
     """
 
@@ -144,8 +144,8 @@ class PreprocessConfig:
     def fit(self, train_data: np.ndarray) -> NormalizationStats:
         """Estimate the normalisation statistics from *training* data only.
 
-        Returns an immutable :class:`NormalizationStats` that
-        :meth:`apply` can reuse on the test split, so the test set never
+        Returns an immutable:class:`NormalizationStats` that
+       :meth:`apply` can reuse on the test split, so the test set never
         influences its own scaling.
         """
         return NormalizationStats.fit(train_data, self.normalize)
@@ -153,7 +153,7 @@ class PreprocessConfig:
     def apply(self, dataset: SensorDataset, stats: NormalizationStats | None) -> SensorDataset:
         """Apply the pipeline, using pre-fitted normalisation statistics.
 
-        Unlike :func:`preprocess`, this never re-estimates statistics from
+        Unlike:func:`preprocess`, this never re-estimates statistics from
         ``dataset``, so the same transform is applied to train and test.
         """
         return preprocess(dataset, self, stats=stats)

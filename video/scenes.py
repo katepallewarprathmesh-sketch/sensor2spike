@@ -364,7 +364,7 @@ def s6_energy(img, d, p, t, dur):
 
     centre(d, 84, "Event count is the energy axis", fit_font(d, "Event count is the energy axis", 1400, 64),
            fill=WHITE, alpha=a)
-    centre(d, 168, "One parameter — the encoder timestep — moves the whole power budget.",
+    centre(d, 168, "One parameter (the encoder timestep) moves the whole power budget.",
            font(30), fill=MUTED, alpha=a * clamp((t - 0.4) / 0.8))
 
     data = [(0.5, 935), (1.0, 632), (2.0, 317), (5.0, 124)]
@@ -477,7 +477,7 @@ def s7_training(img, d, p, t, dur):
     cards = [
         ("pure NumPy", "no accelerator needed", CYAN),
         ("Adam + mini-batches", "hand-derived gradients", AMBER),
-        ("4 / 4 CI jobs", "py3.10 — 3.13, every commit", EMERALD),
+        ("4 / 4 CI jobs", "py3.10: 3.13, every commit", EMERALD),
     ]
     cwid = 500
     gap = 40
@@ -589,7 +589,7 @@ def s9_finding(img, d, p, t, dur):
     centre(d, 730, "Rate coding discards timing.", font(46, True), fill=AMBER, alpha=ia)
     centre(d, 800, "A spiking network runs on exactly that timing.", font(46, True),
            fill=EMERALD, alpha=ia)
-    centre(d, 884, "So the default encoder is the weakest match for the hardware — and this is a "
+    centre(d, 884, "So the default encoder is the weakest match for the hardware, and this is a "
                    "tool built to show you that, not hide it.", font(28), fill=MUTED, alpha=ia)
 
 

@@ -45,7 +45,7 @@ def test_stats_fitted_on_train_do_not_see_test_values():
 
 
 def test_test_split_can_fall_outside_the_training_range():
-    """A held-out split is allowed to exceed [0, 1] — that proves it was unseen."""
+    """A held-out split is allowed to exceed [0, 1], that proves it was unseen."""
     stats = NormalizationStats.fit(np.array([[0.0], [1.0], [2.0]]), "minmax")
     held_out = stats.transform(np.array([[3.0]]))
     assert held_out[0, 0] > 1.0

@@ -56,7 +56,7 @@ class PopulationEncoder(SpikeEncoder):
     def _transform(self, data: np.ndarray, fs: float, n_steps: int) -> np.ndarray:
         assert self.centers_ is not None
         values = self._normalize(resample_to_steps(data, fs, self.dt, n_steps))
-        squared = (values[:, :, None] - self.centers_[None, None, :]) ** 2
+        squared = (values[:,:, None] - self.centers_[None, None,:]) ** 2
         activation = np.exp(-squared / (2.0 * self.sigma**2))
         probability = np.clip(activation * self.rate_max_hz * self.dt, 0.0, 1.0)
         flat = probability.reshape(probability.shape[0], -1)
@@ -77,7 +77,7 @@ class PopulationEncoder(SpikeEncoder):
         n_channels = int(self.n_channels_)
         smoothed = exp_smooth(spikes.spikes.astype(np.float64), spikes.dt, tau=0.02)
         rates = smoothed.reshape(spikes.n_steps, n_channels, self._neurons_per_channel_)
-        numerator = (rates * self.centers_[None, None, :]).sum(axis=2)
+        numerator = (rates * self.centers_[None, None,:]).sum(axis=2)
         denominator = rates.sum(axis=2)
         return numerator / np.maximum(denominator, 1e-9)
 

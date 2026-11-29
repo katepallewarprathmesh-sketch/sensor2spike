@@ -2,7 +2,7 @@
 
 This backend trains a small surrogate-gradient spiking network and is intended
 for *final* validation of a configuration, not for the inner optimisation loop
-(it is orders of magnitude slower than :class:`LIFRidgeBackend`).
+(it is orders of magnitude slower than:class:`LIFRidgeBackend`).
 
 Requires the optional ``ml`` extra::
 

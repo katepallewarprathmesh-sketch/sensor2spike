@@ -1,7 +1,7 @@
 """Contract tests for the public API boundary.
 
 The package promises a small supported surface and hides everything else. These
-tests fail if that promise erodes — either by leaking implementation names into
+tests fail if that promise erodes, either by leaking implementation names into
 the top level, or by letting one of the documented names drift.
 """
 
@@ -202,7 +202,7 @@ def test_listed_class_paths_are_public_import_paths():
 
     Printing ``sensor2spike._core.encoders.delta.DeltaEncoder`` there would leak
     the private layout to anyone who reads the output, so the path must be the
-    public one — and it must actually resolve.
+    public one, and it must actually resolve.
     """
     from sensor2spike import list_backends, list_encoders
 

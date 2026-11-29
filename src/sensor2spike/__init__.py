@@ -176,7 +176,7 @@ def __getattr__(name: str) -> object:
 
     Before the modules were made private, ``import sensor2spike.encoders`` and
     friends worked. Reaching for them now has to say what to use instead rather
-    than raising a bare ``ModuleNotFoundError`` — and "what to use" always means
+    than raising a bare ``ModuleNotFoundError``, and "what to use" always means
     a name in ``__all__``, never another private module.
     """
     replacements = {
@@ -199,7 +199,7 @@ def __getattr__(name: str) -> object:
         "exceptions": "Sensor2SpikeError and its subclasses: DataValidationError, "
         "ConfigurationError, EncodingError, EvaluationError, OptimizationError, "
         "RegistryError, ReportError and DependencyMissingError",
-        "utils": "nothing — that module was internal only, and none of its "
+        "utils": "nothing, that module was internal only, and none of its "
         "helpers are part of the public API",
     }
     hint = replacements.get(name)

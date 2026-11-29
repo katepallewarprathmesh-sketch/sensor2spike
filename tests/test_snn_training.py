@@ -3,8 +3,8 @@
 A hard threshold has zero derivative almost everywhere, so the surrogate is a
 deliberate fiction and finite differences can never validate it: they return
 exactly 0.0.  What *can* be verified is that the surrogate is the derivative of
-the smooth proxy it claims to be, that it peaks at the threshold, and — the test
-that actually matters — that gradient descent reduces the loss and the network
+the smooth proxy it claims to be, that it peaks at the threshold, and, the test
+that actually matters, that gradient descent reduces the loss and the network
 learns a separable task.
 
 These tests are the reason the NumPy SGD backend is trustworthy: without them the

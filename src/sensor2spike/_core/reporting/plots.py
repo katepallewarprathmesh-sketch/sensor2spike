@@ -147,7 +147,7 @@ def plot_spike_raster(
             extent=[0, train.n_steps * train.dt * 1000.0, matrix.shape[1], 0],
         )
         axis.set_ylabel("Neuron")
-        axis.set_title(f"{train.encoder or 'encoder'} — {train.spike_count} spikes, {train.spike_rate_hz:.1f} spikes/s")
+        axis.set_title(f"{train.encoder or 'encoder'}, {train.spike_count} spikes, {train.spike_rate_hz:.1f} spikes/s")
     axes.ravel()[-1].set_xlabel("Time (ms)")
     if title:
         figure.suptitle(title)
