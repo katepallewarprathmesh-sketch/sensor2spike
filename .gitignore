@@ -1,3 +1,7 @@
+# Video build pipeline (video/) — regenerate with `python3 build.py`
+video/build/
+video/out/
+
 # Python
 __pycache__/
 *.py[cod]
@@ -7,24 +11,18 @@ dist/
 .venv/
 venv/
 
-# Tooling caches
+# Experiment outputs and caches
+results/
+*.sqlite
+*.db
+.sensor2spike/
+
+# Tooling
 .pytest_cache/
 .ruff_cache/
 .mypy_cache/
 .coverage
 htmlcov/
-
-# Generated artefacts (never commit: these are outputs, not inputs)
-*.db
-*.db-journal
-results/
-reports/
-demo_output/
-*.npz
-*.npy
-
-# Keep the curated benchmark evidence (JSON is not matched above, but be explicit)
-!benchmark/benchmark_results.json
 
 # OS
 .DS_Store

@@ -1,0 +1,61 @@
+{
+  "video": "Sensor2Spike — product film",
+  "note": "Every number spoken here is measured from the repository, not estimated. See verified_numbers.md",
+  "scenes": [
+    {
+      "id": "s1_title",
+      "name": "Cold open",
+      "line": "Every sensor in the world is shouting. Radar, audio, motion, vital signs. Millions of samples a second, all of it dense, all of it expensive to move. Sensor2Spike turns that noise into something far smarter: spikes."
+    },
+    {
+      "id": "s2_problem",
+      "name": "The problem",
+      "line": "Here is the mismatch. Your sensor produces a continuous waveform. Your brain, and the new generation of neuromorphic chips, both run on events. Energy is spent when something happens, not on a clock tick. But nothing in a standard machine learning stack speaks that language."
+    },
+    {
+      "id": "s3_gap",
+      "name": "The gap",
+      "line": "So you write the encoder yourself. Then you write the evaluation harness. Then you tune twenty parameters by hand, and three weeks later you cannot remember which run produced your best number. That is the gap Sensor2Spike closes."
+    },
+    {
+      "id": "s4_pipeline",
+      "name": "The pipeline",
+      "line": "One clean pipeline. Raw signal in, spike train out. Five encoders, a spiking neural network, and a decision, all behind a small, stable Python interface. Fifty two public names. Nothing to learn twice."
+    },
+    {
+      "id": "s5_encoders",
+      "name": "Five encoders",
+      "line": "Five ways to turn one signal into spikes. Rate coding. Latency coding. Threshold crossing. Delta modulation. Population coding. Same input, five completely different representations, and the choice changes everything downstream."
+    },
+    {
+      "id": "s6_energy",
+      "name": "The energy lever",
+      "line": "That choice has a physical cost. Event count is the energy axis, so on this exact workload, moving the timestep from half a millisecond to five milliseconds takes the spike count from nine hundred and thirty five down to one hundred and twenty four. Seven and a half times fewer events, from a single parameter."
+    },
+    {
+      "id": "s7_training",
+      "name": "Real training",
+      "line": "And this is not a demo that fakes it. The network is trained for real, by surrogate gradient backpropagation through the unrolled recurrence, in pure NumPy. It runs on every commit, on four Python versions, so training is a verified fact rather than a claim."
+    },
+    {
+      "id": "s8_results",
+      "name": "The results",
+      "line": "Which brings the payoff. Run every encoder through the same trained network on the same data, and latency coding reaches a hundred percent. Delta modulation, ninety eight. Threshold crossing, eighty nine. Rate coding, sixty nine. Population coding, sixty seven."
+    },
+    {
+      "id": "s9_finding",
+      "name": "The finding",
+      "line": "That thirty three point spread is the whole argument. The encoding decision alone moves accuracy by thirty three points and spike count by a factor of nineteen. Rate coding, the default everywhere, is the weakest match for a spiking backend, because it throws away exactly the timing the hardware is built to exploit."
+    },
+    {
+      "id": "s10_repro",
+      "name": "Reproducibility",
+      "line": "Every experiment records its seed, its dataset fingerprint and its resolved parameters, so any result can be rebuilt bit for bit. Two hundred and sixty five tests. A command line interface and a Python API. Everything you just saw, you can rerun."
+    },
+    {
+      "id": "s11_close",
+      "name": "Close",
+      "line": "Sensor2Spike. From raw sensor data to a spike based decision, with the evidence to prove it. Open source, MIT licensed, Python three point ten and up."
+    }
+  ]
+}

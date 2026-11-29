@@ -38,7 +38,27 @@ repository — nothing is illustrative.*
 | | |
 |---|---|
 | **[▶ Watch on GitHub](https://github.com/katepallewarprathmesh-sketch/sensor2spike/releases/tag/v0.1.0)** | stream in the browser |
-| **[⬇ Download MP4](https://github.com/katepallewarprathmesh-sketch/sensor2spike/releases/download/v0.1.0/Sensor2Spike.mp4)** | 1080p, 23 MB, offline |
+| **[⬇ Download MP4](https://github.com/katepallewarprathmesh-sketch/sensor2spike/releases/download/v0.1.0/Sensor2Spike.mp4)** | 1080p, 14 MB, offline |
+
+<details>
+<summary><b>Rebuilding the video</b></summary>
+
+The film lives in its own folder and is regenerated from the repository data, so
+it can never drift out of sync with the measurements.
+
+```bash
+cd video
+python3 build.py                  # full render (~15 min)
+python3 build.py --only s6_energy # single scene
+python3 stills.py                 # fast PNG preview of every scene
+python3 poster.py                 # regenerate docs/video-poster.png
+```
+
+`video/README.md` maps every on-screen number back to the file that produces it.
+Rendered segments are gitignored — only the final MP4 (as a release asset) and
+the poster are kept.
+
+</details>
 
 ---
 
