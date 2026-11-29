@@ -30,15 +30,13 @@ alone moves accuracy by 33.1 points and spike count by 19.3x.
 
 ## Watch the overview
 
-[![Sensor2Spike overview video](docs/video-poster.png)](https://github.com/katepallewarprathmesh-sketch/sensor2spike/releases/download/v0.1.0/Sensor2Spike.mp4)
+<video src="https://katepallewarprathmesh-sketch.github.io/sensor2spike/Sensor2Spike.mp4"
+       poster="https://katepallewarprathmesh-sketch.github.io/sensor2spike/video-poster.png"
+       controls playsinline preload="metadata" width="100%">
+Your browser does not support inline video — <a href="https://katepallewarprathmesh-sketch.github.io/sensor2spike/Sensor2Spike.mp4">watch the overview here</a>.
+</video>
 
-*3 minutes, 11 scenes, narrated. Every number on screen is measured from this
-repository — nothing is illustrative.*
-
-| | |
-|---|---|
-| **[▶ Watch on GitHub](https://github.com/katepallewarprathmesh-sketch/sensor2spike/releases/tag/v0.1.0)** | stream in the browser |
-| **[⬇ Download MP4](https://github.com/katepallewarprathmesh-sketch/sensor2spike/releases/download/v0.1.0/Sensor2Spike.mp4)** | 1080p, 14 MB, offline |
+<sub>If the player does not load, <a href="https://github.com/katepallewarprathmesh-sketch/sensor2spike/releases/download/v0.1.0/Sensor2Spike.mp4">download the 1080p version</a>.</sub>
 
 <details>
 <summary><b>Rebuilding the video</b></summary>
